@@ -140,6 +140,21 @@ def calculated_filing_values(result):
 	return values
 
 
+def refresh_generated_draft(doc, result):
+	"""Refresh calculated fields on an existing draft while preserving review evidence."""
+	doc.check_permission("write")
+	box14 = next(box for box in result["boxes"] if box["box"] == "14")["amount"]
+	doc.filed_liability_known = 1
+	doc.filed_liability = box14
+	doc.amount_due_known = 1
+	doc.amount_due = max(0, box14)
+	doc.outstanding_amount = 0
+	doc.filing_status = "Draft"
+	doc.set("filed_values", calculated_filing_values(result))
+	doc.save()
+	return doc
+
+
 def draft_result(doc, header):
 	"""Build the statutory-form projection from the Filing's saved rows, not live recalculation."""
 	boxes = engine.aggregate([])
@@ -166,7 +181,7 @@ def preview(name):
 
 @frappe.whitelist()
 def create_draft(filters):
-	"""Create one reviewable filing draft per company/period, or return the existing record."""
+	"""Create one filing per period, refreshing an existing unsubmitted draft."""
 	from construction_management.construction_management.report.uae_vat_201_return.automatic import build
 
 	result = build(filters)
@@ -181,7 +196,9 @@ def create_draft(filters):
 	if existing:
 		doc = frappe.get_doc("VAT 201 Filing", existing[0].name)
 		doc.check_permission("read")
-		return dict(name=doc.name, created=False, docstatus=doc.docstatus)
+		if doc.docstatus == 0:
+			refresh_generated_draft(doc, result)
+		return dict(name=doc.name, created=False, refreshed=doc.docstatus == 0, docstatus=doc.docstatus)
 	box14 = next(box for box in result["boxes"] if box["box"] == "14")["amount"]
 	doc = frappe.get_doc(dict(doctype="VAT 201 Filing", company=header["company"],
 		from_date=header["from_date"], to_date=header["to_date"],

@@ -217,6 +217,23 @@ class TestFilingDocumentValidation(unittest.TestCase):
 		self.assertEqual(values[("14", "amount")], 4)
 		self.assertNotIn(("14", "vat_amount"), values)
 
+	def test_existing_generated_draft_refreshes_calculated_values_only(self):
+		result = dict(boxes=list(engine.aggregate([
+			dict(box="1b", amount=1000, vat_amount=50, adjustment=0),
+			dict(box="9", amount=400, vat_amount=20, adjustment=0),
+		]).values()))
+		doc = frappe._dict(docstatus=0, notes="Reviewer note", supporting_evidence="/private/files/evidence.pdf",
+			check_permission=Mock(), set=Mock(), save=Mock())
+		filing.refresh_generated_draft(doc, result)
+		doc.check_permission.assert_called_once_with("write")
+		self.assertEqual((doc.filed_liability, doc.amount_due), (30, 30))
+		self.assertEqual((doc.filing_status, doc.outstanding_amount), ("Draft", 0))
+		self.assertEqual((doc.notes, doc.supporting_evidence), ("Reviewer note", "/private/files/evidence.pdf"))
+		rows = doc.set.call_args.args[1]
+		values = {(row["box"], row["component"]): row["value"] for row in rows}
+		self.assertEqual((values[("9", "amount")], values[("9", "vat_amount")]), (400, 20))
+		doc.save.assert_called_once()
+
 	def test_draft_preview_uses_saved_filing_rows_without_recalculation(self):
 		doc = frappe._dict(fta_reference="FTA-REF", submission_date="2026-08-27",
 			filed_values=[frappe._dict(box="1b", component="amount", value=2087568.93),
