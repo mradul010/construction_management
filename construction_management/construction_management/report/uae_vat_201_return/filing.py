@@ -9,6 +9,8 @@ from frappe.utils import getdate, now_datetime
 from construction_management.construction_management.report.uae_vat_201_return import engine
 
 DOCTYPES = ("vat_201_filed_value", "vat_201_filing", "vat_201_payment", "vat_201_filed_difference", "vat_201_tax_evidence")
+GENERATED_EVIDENCE = "Generated from UAE VAT 201 Return"
+DERIVED_EVIDENCE = "Calculated from filed VAT box values"
 
 
 def setup():
@@ -62,6 +64,8 @@ class EvidenceRecord(Document):
 class FilingRecord(EvidenceRecord):
 	def validate(self):
 		super().validate()
+		if any(row.box in engine.OUTPUT + engine.INPUT for row in self.get("filed_values", [])):
+			recalculate_filing_totals(self)
 		if self.docstatus == 0:
 			self.filing_status = "Draft"
 		if not self.from_date or not self.to_date or getdate(self.from_date) > getdate(self.to_date):
@@ -136,13 +140,46 @@ def calculated_filing_values(result):
 		for component in ("amount", "vat_amount", "adjustment"):
 			if component in components:
 				values.append(dict(box=box["box"], component=component, value=box[component],
-					evidence_reference="Generated from UAE VAT 201 Return"))
+					evidence_reference=GENERATED_EVIDENCE))
 	return values
+
+
+def recalculate_filing_totals(doc):
+	"""Derive statutory total boxes and liability from editable filed source boxes."""
+	rows = {(row.box, row.component): row for row in doc.get("filed_values", [])}
+
+	def value(box, component):
+		row = rows.get((box, component))
+		return engine.number(row.value) if row else engine.number(0)
+
+	def set_value(box, component, value):
+		row = rows.get((box, component))
+		if not row:
+			row = doc.append("filed_values", dict(box=box, component=component))
+			rows[(box, component)] = row
+		row.value = engine.money(value)
+		row.evidence_reference = DERIVED_EVIDENCE
+
+	for total, children in (("8", engine.OUTPUT), ("11", engine.INPUT)):
+		for component in ("amount", "vat_amount", "adjustment"):
+			set_value(total, component, sum((value(box, component) for box in children), engine.number(0)))
+	set_value("12", "amount", value("8", "vat_amount") + value("8", "adjustment"))
+	set_value("13", "amount", value("11", "vat_amount") + value("11", "adjustment"))
+	liability = engine.money(value("12", "amount") - value("13", "amount"))
+	set_value("14", "amount", liability)
+	doc.filed_liability_known = 1
+	doc.filed_liability = liability
+	doc.amount_due_known = 1
+	doc.amount_due = engine.money(max(engine.number(liability), engine.number(0)))
+	return liability
 
 
 def refresh_generated_draft(doc, result):
 	"""Refresh calculated fields on an existing draft while preserving review evidence."""
 	doc.check_permission("write")
+	if any(row.box in engine.OUTPUT + engine.INPUT and row.evidence_reference not in (GENERATED_EVIDENCE, DERIVED_EVIDENCE)
+			for row in doc.get("filed_values", [])):
+		return False
 	box14 = next(box for box in result["boxes"] if box["box"] == "14")["amount"]
 	doc.filed_liability_known = 1
 	doc.filed_liability = box14
@@ -152,7 +189,7 @@ def refresh_generated_draft(doc, result):
 	doc.filing_status = "Draft"
 	doc.set("filed_values", calculated_filing_values(result))
 	doc.save()
-	return doc
+	return True
 
 
 def draft_result(doc, header):
@@ -196,9 +233,8 @@ def create_draft(filters):
 	if existing:
 		doc = frappe.get_doc("VAT 201 Filing", existing[0].name)
 		doc.check_permission("read")
-		if doc.docstatus == 0:
-			refresh_generated_draft(doc, result)
-		return dict(name=doc.name, created=False, refreshed=doc.docstatus == 0, docstatus=doc.docstatus)
+		refreshed = refresh_generated_draft(doc, result) if doc.docstatus == 0 else False
+		return dict(name=doc.name, created=False, refreshed=refreshed, docstatus=doc.docstatus)
 	box14 = next(box for box in result["boxes"] if box["box"] == "14")["amount"]
 	doc = frappe.get_doc(dict(doctype="VAT 201 Filing", company=header["company"],
 		from_date=header["from_date"], to_date=header["to_date"],

@@ -234,6 +234,33 @@ class TestFilingDocumentValidation(unittest.TestCase):
 		self.assertEqual((values[("9", "amount")], values[("9", "vat_amount")]), (400, 20))
 		doc.save.assert_called_once()
 
+	def test_manual_filed_values_are_not_overwritten_by_report_refresh(self):
+		doc = frappe._dict(docstatus=0, filed_values=[frappe._dict(box="9", component="vat_amount", value=37769.20,
+			evidence_reference="Submitted VAT return")], check_permission=Mock(), set=Mock(), save=Mock())
+		refreshed = filing.refresh_generated_draft(doc, {"boxes": []})
+		self.assertFalse(refreshed)
+		doc.set.assert_not_called()
+		doc.save.assert_not_called()
+
+	def test_manual_purchase_values_recalculate_filed_totals_and_liability(self):
+		result = dict(boxes=list(engine.aggregate([
+			dict(box="1b", amount=2087568.86, vat_amount=104378.45, adjustment=0),
+			dict(box="9", amount=756470.66, vat_amount=37823.58, adjustment=0),
+		]).values()))
+		doc = self.make_filing(filed_values=filing.calculated_filing_values(result))
+		for row in doc.filed_values:
+			if (row.box, row.component) == ("9", "amount"):
+				row.value, row.evidence_reference = 755384.07, "Submitted VAT return"
+			if (row.box, row.component) == ("9", "vat_amount"):
+				row.value, row.evidence_reference = 37769.20, "Submitted VAT return"
+		filing.recalculate_filing_totals(doc)
+		values = {(row.box, row.component): row.value for row in doc.filed_values}
+		self.assertEqual(values[("11", "amount")], 755384.07)
+		self.assertEqual(values[("11", "vat_amount")], 37769.20)
+		self.assertEqual(values[("13", "amount")], 37769.20)
+		self.assertEqual(values[("14", "amount")], 66609.25)
+		self.assertEqual((doc.filed_liability, doc.amount_due), (66609.25, 66609.25))
+
 	def test_draft_preview_uses_saved_filing_rows_without_recalculation(self):
 		doc = frappe._dict(fta_reference="FTA-REF", submission_date="2026-08-27",
 			filed_values=[frappe._dict(box="1b", component="amount", value=2087568.93),
