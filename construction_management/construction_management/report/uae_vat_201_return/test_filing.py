@@ -312,6 +312,22 @@ class TestPaymentSettlementWorkflow(unittest.TestCase):
 			with self.assertRaises(frappe.ValidationError):
 				filing.validate_accounting_settlement(doc)
 
+	def test_accounting_voucher_allows_separately_debited_bank_charges(self):
+		doc = frappe._dict(company="SYNTHETIC", payment_date="2026-08-29", payment_amount=66609.25,
+			bank_account="BANK", accounting_voucher_type="Journal Entry", accounting_voucher="JV-VAT")
+		voucher = frappe._dict(company="SYNTHETIC", docstatus=1, posting_date="2026-08-29", check_permission=Mock())
+		account = frappe._dict(company="SYNTHETIC", is_group=0, account_type="Bank")
+		settings = frappe._dict(uae_vat_accounts=[frappe._dict(account="VAT", custom_vat201_side="Both")])
+		rows = [frappe._dict(account="VAT", debit=66609.25, credit=0),
+			frappe._dict(account="BANK CHARGES", debit=475.59, credit=0),
+			frappe._dict(account="BANK", debit=0, credit=67084.84)]
+		with patch.object(frappe, "get_doc", return_value=voucher), patch.object(frappe, "get_cached_doc", return_value=account), \
+			patch.object(engine, "settings_for", return_value=settings), patch.object(frappe, "get_all", return_value=rows):
+			self.assertIs(filing.validate_accounting_settlement(doc), voucher)
+			rows[2].credit = 67085
+			with self.assertRaises(frappe.ValidationError):
+				filing.validate_accounting_settlement(doc)
+
 	def test_filing_submission_marks_configured_period_filed(self):
 		doc = frappe._dict(company="SYNTHETIC", from_date="2026-05-01", to_date="2026-07-31",
 			submission_date="2026-08-20", fta_reference="FTA-REF", approved_by="manager@example.com", approved_on="2026-08-20")

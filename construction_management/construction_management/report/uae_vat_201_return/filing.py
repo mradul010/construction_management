@@ -308,9 +308,16 @@ def validate_accounting_settlement(doc):
 		"voucher_no": doc.accounting_voucher, "is_cancelled": 0}, fields=["name", "account", "debit", "credit"])
 	vat_debit = sum((engine.number(row.debit) - engine.number(row.credit) for row in entries if row.account in vat_accounts), engine.number(0))
 	bank_credit = sum((engine.number(row.credit) - engine.number(row.debit) for row in entries if row.account == doc.bank_account), engine.number(0))
+	other_movements = [engine.number(row.debit) - engine.number(row.credit) for row in entries
+		if row.account not in vat_accounts and row.account != doc.bank_account]
+	charges = sum(other_movements, engine.number(0))
 	amount = decimal_value(doc.payment_amount)
-	if engine.money(vat_debit) != engine.money(amount) or engine.money(bank_credit) != engine.money(amount):
-		frappe.throw(_("The accounting voucher must debit configured VAT control account(s) and credit the selected bank account by the payment amount"))
+	if engine.money(vat_debit) != engine.money(amount):
+		frappe.throw(_("The accounting voucher must debit configured VAT control account(s) by the VAT payment amount"))
+	if any(movement < 0 for movement in other_movements) or engine.money(charges) < 0:
+		frappe.throw(_("Additional settlement rows may contain debit charges only; use a separate voucher for unrelated credits"))
+	if engine.money(bank_credit) != engine.money(amount + charges):
+		frappe.throw(_("The selected bank credit must equal the VAT payment plus separately debited bank charges"))
 	return voucher
 
 
