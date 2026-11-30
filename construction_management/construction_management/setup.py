@@ -3,6 +3,7 @@ import os
 
 import frappe
 from frappe.utils import flt
+from construction_management.patches.ensure_workspace_launcher_icons import execute as ensure_workspace_launcher_icons
 
 
 def after_install():
@@ -10,6 +11,7 @@ def after_install():
 	ensure_ra_bill_print_formats()
 	ensure_construction_desktop_icons()
 	ensure_material_consumption_desktop_icon()
+	ensure_workspace_launcher_icons()
 	ensure_design_management_setup()
 	ensure_company_construction_accounting_fields()
 	ensure_construction_company_settings()
@@ -36,6 +38,9 @@ def after_migrate():
 	ensure_ra_bill_print_formats()
 	ensure_construction_desktop_icons()
 	ensure_material_consumption_desktop_icon()
+	# Re-run the idempotent launcher sync on every migration.  The one-time patch
+	# cannot repair a site where the patch ran before these fixtures were deployed.
+	ensure_workspace_launcher_icons()
 	ensure_design_management_setup()
 	ensure_company_construction_accounting_fields()
 	ensure_construction_company_settings()

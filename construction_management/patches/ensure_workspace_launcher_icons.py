@@ -28,18 +28,21 @@ def execute():
 
 
 def ensure_workspace_sidebar(config):
+	values = {
+		"title": config["workspace"],
+		"module": "Construction Activity" if config["workspace"] == "Construction Activity" else "Construction Management",
+		"app": APP_NAME,
+		"header_icon": config["icon"],
+		"standard": 1,
+	}
 	if frappe.db.exists("Workspace Sidebar", config["workspace"]):
+		frappe.db.set_value("Workspace Sidebar", config["workspace"], values, update_modified=False)
 		return
 
-	frappe.get_doc(
-		{
+	frappe.get_doc({
 			"doctype": "Workspace Sidebar",
 			"name": config["workspace"],
-			"title": config["workspace"],
-			"module": "Construction Activity" if config["workspace"] == "Construction Activity" else "Construction Management",
-			"app": APP_NAME,
-			"header_icon": config["icon"],
-			"standard": 1,
+			**values,
 			"items": [
 				{
 					"label": "Home",
