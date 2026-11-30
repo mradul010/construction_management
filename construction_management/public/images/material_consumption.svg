@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Material Consumption</title>
+  <rect width="128" height="128" rx="24" fill="#2563eb"/>
+  <path d="m25 45 39-20 39 20-39 20-39-20Z" fill="#fff" opacity=".96"/>
+  <path d="M25 45v38l39 20V65L25 45Zm78 0v38l-39 20V65l39-20Z" fill="#fff" opacity=".78"/>
+  <path d="m64 65 39-20M64 65 25 45" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+</svg>

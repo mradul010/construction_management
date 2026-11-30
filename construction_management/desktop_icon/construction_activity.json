@@ -1,0 +1,22 @@
+{
+ "app": "construction_management",
+ "creation": "2026-11-30 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Desktop Icon",
+ "hidden": 0,
+ "icon": "hard-hat",
+ "icon_type": "Link",
+ "idx": 32,
+ "label": "Construction Activity",
+ "link_to": "Construction Activity",
+ "link_type": "Workspace Sidebar",
+ "logo_url": "/assets/construction_management/images/construction_activity.svg",
+ "modified": "2026-11-30 00:00:00.000000",
+ "modified_by": "Administrator",
+ "name": "Construction Activity",
+ "owner": "Administrator",
+ "parent_icon": "",
+ "restrict_removal": 0,
+ "roles": [],
+ "standard": 1
+}

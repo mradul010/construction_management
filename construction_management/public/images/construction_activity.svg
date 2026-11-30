@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Construction Activity</title>
+  <rect width="128" height="128" rx="24" fill="#f97316"/>
+  <path d="M23 58c2-20 19-35 41-35s39 15 41 35H23Z" fill="#fff"/>
+  <path d="M17 58h94v12H17zM34 70h60v12H34zM45 82h38v14H45z" fill="#fff" opacity=".82"/>
+  <path d="M31 44h66" stroke="#f97316" stroke-width="5" stroke-linecap="round"/>
+</svg>

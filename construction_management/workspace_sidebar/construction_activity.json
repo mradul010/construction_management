@@ -1,0 +1,41 @@
+{
+ "app": "construction_management",
+ "creation": "2026-11-30 00:00:00.000000",
+ "docstatus": 0,
+ "doctype": "Workspace Sidebar",
+ "header_icon": "hard-hat",
+ "idx": 0,
+ "items": [
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "home",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Home",
+   "link_to": "Construction Activity",
+   "link_type": "Workspace",
+   "show_arrow": 0,
+   "type": "Link"
+  },
+  {
+   "child": 0,
+   "collapsible": 1,
+   "icon": "hard-hat",
+   "indent": 0,
+   "keep_closed": 0,
+   "label": "Construction Activity Tracking",
+   "link_to": "Construction Activity Tracking",
+   "link_type": "Report",
+   "show_arrow": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-11-30 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Construction Activity",
+ "name": "Construction Activity",
+ "owner": "Administrator",
+ "standard": 1,
+ "title": "Construction Activity"
+}
