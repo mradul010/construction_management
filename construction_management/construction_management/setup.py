@@ -204,14 +204,16 @@ def ensure_material_consumption_desktop_icon():
 	icon_values = {
 		"label": workspace_name,
 		"app": "construction_management",
-		"icon_type": "Link",
-		"link_type": "Workspace Sidebar",
-		"link_to": workspace_name,
+		"icon_type": "App",
+		"link_type": "External",
+		"link": "/app/material-consumption",
+		"link_to": None,
 		"icon": "stock",
 		"hidden": 0,
 		"standard": 1,
 		"idx": 31,
 		"parent_icon": "",
+		"restrict_removal": 0,
 	}
 	if frappe.db.exists("Desktop Icon", workspace_name):
 		frappe.db.set_value("Desktop Icon", workspace_name, icon_values, update_modified=False)

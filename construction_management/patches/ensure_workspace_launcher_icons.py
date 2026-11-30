@@ -6,6 +6,7 @@ ICONS = (
 	{
 		"label": "Material Consumption",
 		"workspace": "Material Consumption",
+		"link": "/app/material-consumption",
 		"logo_url": "/assets/construction_management/images/material_consumption.svg",
 		"icon": "box",
 		"idx": 31,
@@ -13,6 +14,7 @@ ICONS = (
 	{
 		"label": "Construction Activity",
 		"workspace": "Construction Activity",
+		"link": "/app/construction-activity",
 		"logo_url": "/assets/construction_management/images/construction_activity.svg",
 		"icon": "hard-hat",
 		"idx": 32,
@@ -59,15 +61,17 @@ def ensure_icon(config):
 	values = {
 		"label": config["label"],
 		"app": APP_NAME,
-		"icon_type": "Link",
-		"link_type": "Workspace Sidebar",
-		"link_to": config["workspace"],
+		"icon_type": "App",
+		"link_type": "External",
+		"link": config["link"],
+		"link_to": None,
 		"icon": config["icon"],
 		"logo_url": config["logo_url"],
 		"hidden": 0,
 		"standard": 1,
 		"idx": config["idx"],
 		"parent_icon": "",
+		"restrict_removal": 0,
 	}
 
 	icon_name = frappe.db.exists("Desktop Icon", config["label"])
