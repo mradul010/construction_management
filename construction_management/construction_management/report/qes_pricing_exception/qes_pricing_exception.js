@@ -1,0 +1,1 @@
+frappe.query_reports["QES Pricing Exception"] = { filters: [{ fieldname: "scenario", label: __("Scenario"), fieldtype: "Link", options: "QES Pricing Scenario" }, { fieldname: "severity", label: __("Severity"), fieldtype: "Select", options: "\nBlocking Error\nWarning\nInformational" }] };

@@ -1,0 +1,30 @@
+{
+ "actions":[],"doctype":"DocType","editable_grid":1,"engine":"InnoDB","istable":1,
+ "field_order":["component_type","resource","child_activity","child_activity_version","description","quantity","adjusted_quantity","uom","selected_resource_rate","rate","rate_override","override_reason","wastage_percent","productivity","calculation_method","equipment_charge_basis","contact_area","reuse_count","allowance_percent","percentage_base","base_cost","total_cost","remarks"],
+ "fields":[
+  {"fieldname":"component_type","fieldtype":"Select","label":"Component Type","options":"Material\nLabour\nEquipment\nSubcontract\nFixed Allowance\nPercentage Allowance\nChild Activity","reqd":1,"in_list_view":1},
+  {"fieldname":"resource","fieldtype":"Link","label":"Resource","options":"QES Estimating Resource","in_list_view":1},
+  {"fieldname":"child_activity","fieldtype":"Link","label":"Child Activity","options":"QES Activity"},
+  {"fieldname":"child_activity_version","fieldtype":"Link","label":"Child Activity Version","options":"QES Activity Version"},
+  {"fieldname":"description","fieldtype":"Data","label":"Description","reqd":1,"in_list_view":1},
+  {"default":"1","fieldname":"quantity","fieldtype":"Float","label":"Quantity","reqd":1,"in_list_view":1},
+  {"fieldname":"adjusted_quantity","fieldtype":"Float","label":"Adjusted Quantity","read_only":1},
+  {"fieldname":"uom","fieldtype":"Link","label":"UOM","options":"UOM","in_list_view":1},
+  {"fieldname":"selected_resource_rate","fieldtype":"Link","label":"Selected Resource Rate","options":"QES Resource Rate","read_only":1},
+  {"default":"0","fieldname":"rate","fieldtype":"Currency","label":"Rate","options":"currency","in_list_view":1},
+  {"default":"0","fieldname":"rate_override","fieldtype":"Check","label":"Rate Override"},
+  {"fieldname":"override_reason","fieldtype":"Small Text","label":"Override Reason"},
+  {"default":"0","fieldname":"wastage_percent","fieldtype":"Percent","label":"Wastage %"},
+  {"fieldname":"productivity","fieldtype":"Float","label":"Productivity"},
+  {"default":"Direct","fieldname":"calculation_method","fieldtype":"Select","label":"Calculation Method","options":"Direct\nFixed\nPercentage\nProductivity\nContact Area\nReusable Formwork","reqd":1},
+  {"fieldname":"equipment_charge_basis","fieldtype":"Select","label":"Equipment Charge Basis","options":"Hourly\nDaily\nTrip\nFixed\nPer Output Unit"},
+  {"default":"0","fieldname":"contact_area","fieldtype":"Float","label":"Contact Area"},
+  {"default":"0","fieldname":"reuse_count","fieldtype":"Float","label":"Reuse Count"},
+  {"default":"0","fieldname":"allowance_percent","fieldtype":"Percent","label":"Allowance %"},
+  {"fieldname":"percentage_base","fieldtype":"Select","label":"Percentage Base","options":"Material Cost\nLabour Cost\nEquipment Cost\nSubcontract Cost\nDirect Cost Excluding Allowances"},
+  {"default":"0","fieldname":"base_cost","fieldtype":"Currency","label":"Base Cost","options":"currency","read_only":1},
+  {"default":"0","fieldname":"total_cost","fieldtype":"Currency","label":"Total Cost","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"}
+ ],
+ "links":[],"module":"Construction Management","name":"QES Activity Component","permissions":[],"sort_field":"creation","sort_order":"ASC"
+}

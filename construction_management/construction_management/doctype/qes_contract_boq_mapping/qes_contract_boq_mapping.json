@@ -1,0 +1,22 @@
+{
+ "doctype":"DocType","name":"QES Contract BOQ Mapping","module":"Construction Management","istable":1,"editable_grid":1,"engine":"InnoDB",
+ "field_order":["source_boq_item_key","source_item_code","source_description","source_quantity","source_uom","awarded_selling_rate","awarded_selling_amount","section","target_item","target_boq_category","target_quantity","target_uom","conversion_factor","mapping_status","target_contract_boq_item","mapping_remarks"],
+ "fields":[
+  {"fieldname":"source_boq_item_key","fieldtype":"Data","label":"Source Row Key","read_only":1,"hidden":1},
+  {"fieldname":"source_item_code","fieldtype":"Data","label":"Client Item Code","read_only":1,"in_list_view":1},
+  {"fieldname":"source_description","fieldtype":"Small Text","label":"Description","read_only":1,"in_list_view":1},
+  {"fieldname":"source_quantity","fieldtype":"Float","label":"Awarded Quantity","read_only":1,"in_list_view":1},
+  {"fieldname":"source_uom","fieldtype":"Link","label":"Source UOM","options":"UOM","read_only":1},
+  {"fieldname":"awarded_selling_rate","fieldtype":"Currency","label":"Awarded Selling Rate","read_only":1},
+  {"fieldname":"awarded_selling_amount","fieldtype":"Currency","label":"Awarded Selling Amount","read_only":1},
+  {"fieldname":"section","fieldtype":"Data","label":"Section","read_only":1},
+  {"fieldname":"target_item","fieldtype":"Link","label":"ERPNext Item","options":"Item","in_list_view":1},
+  {"fieldname":"target_boq_category","fieldtype":"Link","label":"BOQ Category","options":"BOQ Category","in_list_view":1},
+  {"fieldname":"target_quantity","fieldtype":"Float","label":"Target Quantity","in_list_view":1},
+  {"fieldname":"target_uom","fieldtype":"Link","label":"Target UOM","options":"UOM"},
+  {"default":"1","fieldname":"conversion_factor","fieldtype":"Float","label":"Conversion Factor"},
+  {"default":"Unmapped","fieldname":"mapping_status","fieldtype":"Select","label":"Status","options":"Unmapped\nReady\nMapped\nRequires Review","in_list_view":1},
+  {"fieldname":"target_contract_boq_item","fieldtype":"Link","label":"Target BOQ Item","options":"BOQ Item","read_only":1},
+  {"fieldname":"mapping_remarks","fieldtype":"Small Text","label":"Remarks"}
+ ],"permissions":[]
+}

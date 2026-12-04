@@ -1,0 +1,19 @@
+{
+ "doctype":"DocType","editable_grid":1,"engine":"InnoDB","istable":1,
+ "field_order":["cost_head","category","calculation_method","percentage_base","fixed_amount","percentage","duration","monthly_rate","quantity","unit_cost","computed_amount","include_in_tender","remarks"],
+ "fields":[
+  {"fieldname":"cost_head","fieldtype":"Data","label":"Cost Head","reqd":1,"in_list_view":1},
+  {"fieldname":"category","fieldtype":"Select","label":"Category","options":"Site Preliminaries\nSite Indirect Cost\nCorporate Overhead\nContingency\nRisk Allowance","reqd":1,"in_list_view":1},
+  {"fieldname":"calculation_method","fieldtype":"Select","label":"Calculation Method","options":"Fixed Amount\nPercentage of Selected Base\nMonthly Rate × Duration\nQuantity × Unit Cost\nManual Allowance","default":"Fixed Amount","reqd":1,"in_list_view":1},
+  {"fieldname":"percentage_base","fieldtype":"Select","label":"Percentage Base","options":"Direct Cost\nSite Preliminaries\nSite Indirect Cost\nDirect Cost + Site Preliminaries\nDirect Cost + Site Preliminaries + Site Indirect Cost\nSubtotal Before Corporate Overhead\nSubtotal Before Contingency\nSubtotal Before Risk"},
+  {"fieldname":"fixed_amount","fieldtype":"Currency","label":"Fixed / Manual Amount","options":"currency","default":"0"},
+  {"fieldname":"percentage","fieldtype":"Percent","label":"Percentage","default":"0"},
+  {"fieldname":"duration","fieldtype":"Float","label":"Duration","default":"0"},
+  {"fieldname":"monthly_rate","fieldtype":"Currency","label":"Monthly Rate","options":"currency","default":"0"},
+  {"fieldname":"quantity","fieldtype":"Float","label":"Quantity","default":"0"},
+  {"fieldname":"unit_cost","fieldtype":"Currency","label":"Unit Cost","options":"currency","default":"0"},
+  {"fieldname":"computed_amount","fieldtype":"Currency","label":"Computed Amount","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"include_in_tender","fieldtype":"Check","label":"Include in Tender","default":"1","in_list_view":1},
+  {"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"}
+ ],"module":"Construction Management","name":"QES Pricing Cost Head","permissions":[]
+}

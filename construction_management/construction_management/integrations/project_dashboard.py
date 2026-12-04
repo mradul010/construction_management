@@ -12,6 +12,11 @@ def get_data(data):
 	)
 	_add_items(
 		transactions,
+		_("QES Project Cost Control"),
+		["QES Awarded Baseline", "QES Execution Budget", "QES PO Budget Exception"],
+	)
+	_add_items(
+		transactions,
 		_("Design"),
 		[
 			"Design Package",

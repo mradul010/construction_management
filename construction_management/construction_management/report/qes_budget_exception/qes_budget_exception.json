@@ -1,0 +1,1 @@
+{"doctype":"Report","name":"QES Budget Exception","module":"Construction Management","report_name":"QES Budget Exception","ref_doctype":"QES PO Budget Exception","report_type":"Script Report","is_standard":"Yes","roles":[{"role":"System Manager"},{"role":"QES Project Manager"},{"role":"QES Purchasing"},{"role":"QES Finance"},{"role":"QES Senior Management"}]}

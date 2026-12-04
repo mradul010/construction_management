@@ -1,0 +1,4 @@
+{
+ "add_total_row":0,"doctype":"Report","is_standard":"Yes","module":"Construction Management","name":"QES Activity Cost Breakdown","prepared_report":0,"ref_doctype":"QES Activity Version","report_name":"QES Activity Cost Breakdown","report_type":"Script Report",
+ "roles":[{"role":"System Manager"},{"role":"QES Estimator"},{"role":"QES Estimation Manager"},{"role":"QES Approver"}]
+}

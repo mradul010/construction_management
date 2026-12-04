@@ -294,6 +294,7 @@ doc_events = {
 	"Purchase Order": {
 		"validate": [
 			"construction_management.construction_management.purchase_order.validate_purchase_order",
+			"construction_management.construction_management.qes_project_control.validate_purchase_order_budget",
 			"construction_management.design_management.design_management.validate_design_references",
 		],
 		"on_submit": "construction_management.construction_management.purchase_order.update_sc_work_order_from_purchase_order",

@@ -1,0 +1,40 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "field:resource_code",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": ["resource_code","resource_name","resource_type","active","classification_section","category","sub_category","details_section","description","specification","base_uom","default_currency","rate_selection_policy","default_rate","remarks","item_mapping_section","item_mappings"],
+ "fields": [
+  {"fieldname":"resource_code","fieldtype":"Data","label":"Resource Code","reqd":1,"unique":1,"in_list_view":1,"in_standard_filter":1},
+  {"fieldname":"resource_name","fieldtype":"Data","label":"Resource Name","reqd":1,"in_list_view":1,"in_standard_filter":1},
+  {"fieldname":"resource_type","fieldtype":"Select","label":"Resource Type","options":"Material\nLabour\nEquipment\nSubcontract\nConsumable\nTemporary Works\nAllowance","reqd":1,"in_list_view":1,"in_standard_filter":1},
+  {"default":"1","fieldname":"active","fieldtype":"Check","label":"Active","in_list_view":1},
+  {"fieldname":"classification_section","fieldtype":"Section Break","label":"Classification"},
+  {"fieldname":"category","fieldtype":"Link","label":"Category","options":"BOQ Category","reqd":1,"in_standard_filter":1},
+  {"fieldname":"sub_category","fieldtype":"Link","label":"Sub Category","options":"BOQ Category","reqd":1,"in_standard_filter":1},
+  {"fieldname":"details_section","fieldtype":"Section Break","label":"Resource Details"},
+  {"fieldname":"description","fieldtype":"Text","label":"Description"},
+  {"fieldname":"specification","fieldtype":"Text","label":"Specification"},
+  {"fieldname":"base_uom","fieldtype":"Link","label":"Base UOM","options":"UOM","reqd":1},
+  {"fieldname":"default_currency","fieldtype":"Link","label":"Default Currency","options":"Currency","reqd":1},
+  {"default":"Approved","fieldname":"rate_selection_policy","fieldtype":"Select","label":"Rate Selection Policy","options":"Approved\nManual\nLatest Evidence","reqd":1},
+  {"default":"0","fieldname":"default_rate","fieldtype":"Currency","label":"Default Rate","options":"default_currency"},
+  {"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"},
+  {"fieldname":"item_mapping_section","fieldtype":"Section Break","label":"ERPNext Item Mappings"},
+  {"fieldname":"item_mappings","fieldtype":"Table","label":"Item Mappings","options":"QES Resource Item Mapping"}
+ ],
+ "links":[{"link_doctype":"QES Resource Price Evidence","link_fieldname":"resource"},{"link_doctype":"QES Resource Rate","link_fieldname":"estimating_resource"}],
+ "module":"Construction Management",
+ "name":"QES Estimating Resource",
+ "permissions":[
+  {"role":"System Manager","read":1,"write":1,"create":1,"delete":1,"report":1,"export":1,"print":1,"email":1,"share":1},
+  {"role":"QES Estimator","read":1,"write":1,"create":1,"report":1,"export":1,"print":1,"email":1,"share":1},
+  {"role":"QES Estimation Manager","read":1,"write":1,"create":1,"report":1,"export":1,"print":1,"email":1,"share":1},
+  {"role":"QES Approver","read":1,"report":1,"export":1,"print":1}
+ ],
+ "search_fields":"resource_name,resource_code",
+ "show_title_field_in_link":1,
+ "title_field":"resource_name",
+ "track_changes":1
+}

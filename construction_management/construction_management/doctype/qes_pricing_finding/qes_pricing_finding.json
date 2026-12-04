@@ -1,0 +1,11 @@
+{
+ "doctype":"DocType","editable_grid":1,"engine":"InnoDB","istable":1,
+ "field_order":["severity","code","boq_item_key","message","acknowledged"],
+ "fields":[
+  {"fieldname":"severity","fieldtype":"Select","label":"Severity","options":"Blocking Error\nWarning\nInformational","read_only":1,"in_list_view":1},
+  {"fieldname":"code","fieldtype":"Data","label":"Code","read_only":1},
+  {"fieldname":"boq_item_key","fieldtype":"Data","label":"BOQ Item Key","read_only":1},
+  {"fieldname":"message","fieldtype":"Small Text","label":"Finding","read_only":1,"in_list_view":1},
+  {"fieldname":"acknowledged","fieldtype":"Check","label":"Management Acknowledged","default":"0"}
+ ],"module":"Construction Management","name":"QES Pricing Finding","permissions":[]
+}

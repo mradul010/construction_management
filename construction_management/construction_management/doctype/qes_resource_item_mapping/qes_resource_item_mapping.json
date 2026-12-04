@@ -1,0 +1,26 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["item", "item_name", "item_group", "stock_uom", "resource_base_uom", "conversion_factor", "specification_equivalence", "preferred_source", "active", "remarks"],
+ "fields": [
+  {"fieldname":"item","fieldtype":"Link","label":"ERPNext Item","options":"Item","reqd":1,"in_list_view":1},
+  {"fetch_from":"item.item_name","fieldname":"item_name","fieldtype":"Data","label":"Item Name","read_only":1,"in_list_view":1},
+  {"fetch_from":"item.item_group","fieldname":"item_group","fieldtype":"Link","label":"Item Group","options":"Item Group","read_only":1},
+  {"fetch_from":"item.stock_uom","fieldname":"stock_uom","fieldtype":"Link","label":"ERPNext Stock UOM","options":"UOM","read_only":1,"in_list_view":1},
+  {"fieldname":"resource_base_uom","fieldtype":"Link","label":"Resource Base UOM","options":"UOM","read_only":1},
+  {"default":"1","description":"Resource base-UOM units represented by one Item stock-UOM unit.","fieldname":"conversion_factor","fieldtype":"Float","label":"Conversion Factor","reqd":1,"in_list_view":1},
+  {"fieldname":"specification_equivalence","fieldtype":"Small Text","label":"Specification / Equivalence"},
+  {"default":"0","fieldname":"preferred_source","fieldtype":"Check","label":"Preferred Source"},
+  {"default":"1","fieldname":"active","fieldtype":"Check","label":"Active","in_list_view":1},
+  {"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"}
+ ],
+ "istable": 1,
+ "links": [],
+ "module": "Construction Management",
+ "name": "QES Resource Item Mapping",
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

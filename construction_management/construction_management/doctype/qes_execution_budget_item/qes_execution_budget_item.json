@@ -1,0 +1,15 @@
+{
+ "doctype":"DocType","name":"QES Execution Budget Item","module":"Construction Management","istable":1,"editable_grid":1,"engine":"InnoDB",
+ "field_order":["work_package","boq_item_reference","activity","resource","erpnext_item","budget_category","subcategory","cost_center","budget_quantity","uom","budget_unit_rate","budget_amount","approved_quantity","approved_amount","committed_amount","actual_cost","remaining_budget","forecast_cost","variance","remarks"],
+ "fields":[
+  {"fieldname":"work_package","fieldtype":"Data","label":"Work Package"},{"fieldname":"boq_item_reference","fieldtype":"Data","label":"BOQ Item Reference"},
+  {"fieldname":"activity","fieldtype":"Link","label":"Activity","options":"QES Activity"},{"fieldname":"resource","fieldtype":"Link","label":"Resource","options":"QES Estimating Resource","in_list_view":1},
+  {"fieldname":"erpnext_item","fieldtype":"Link","label":"Primary ERPNext Item","options":"Item"},{"fieldname":"budget_category","fieldtype":"Select","label":"Budget Category","options":"Material\nLabour\nEquipment\nSubcontract\nConsumables\nOther Site Costs","reqd":1,"in_list_view":1},
+  {"fieldname":"subcategory","fieldtype":"Data","label":"Subcategory"},{"fieldname":"cost_center","fieldtype":"Link","label":"Cost Center","options":"Cost Center"},
+  {"fieldname":"budget_quantity","fieldtype":"Float","label":"Original Quantity","read_only":1},{"fieldname":"uom","fieldtype":"Link","label":"UOM","options":"UOM","in_list_view":1},
+  {"fieldname":"budget_unit_rate","fieldtype":"Currency","label":"Budget Unit Rate","in_list_view":1},{"fieldname":"budget_amount","fieldtype":"Currency","label":"Original Budget","read_only":1},
+  {"fieldname":"approved_quantity","fieldtype":"Float","label":"Approved Quantity","in_list_view":1},{"fieldname":"approved_amount","fieldtype":"Currency","label":"Approved Amount","reqd":1,"in_list_view":1},
+  {"fieldname":"committed_amount","fieldtype":"Currency","label":"Committed","read_only":1},{"fieldname":"actual_cost","fieldtype":"Currency","label":"Actual Cost","read_only":1},
+  {"fieldname":"remaining_budget","fieldtype":"Currency","label":"Remaining","read_only":1},{"fieldname":"forecast_cost","fieldtype":"Currency","label":"Forecast Cost"},{"fieldname":"variance","fieldtype":"Currency","label":"Variance","read_only":1},{"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"}
+ ],"permissions":[]
+}

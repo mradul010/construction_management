@@ -1,0 +1,32 @@
+{
+ "doctype":"DocType","editable_grid":1,"engine":"InnoDB","istable":1,
+ "field_order":["boq_item_key","sequence","row_type","item_code","section","description","uom","quantity","eligible_for_pricing","original_unit_direct_cost","direct_cost","allocation_weight","section_weight","allocated_preliminaries","allocated_site_indirect","allocated_overhead","allocated_contingency","allocated_risk","allocated_profit","manual_selling_rate_override","manual_selling_rate","override_reason","final_selling_rate","final_selling_amount","below_cost","pricing_warnings"],
+ "fields":[
+  {"fieldname":"boq_item_key","fieldtype":"Data","label":"BOQ Item Key","read_only":1,"hidden":1},
+  {"fieldname":"sequence","fieldtype":"Int","label":"Order","read_only":1},
+  {"fieldname":"row_type","fieldtype":"Data","label":"Row Type","read_only":1},
+  {"fieldname":"item_code","fieldtype":"Data","label":"Item Code","read_only":1,"in_list_view":1},
+  {"fieldname":"section","fieldtype":"Data","label":"Section","read_only":1},
+  {"fieldname":"description","fieldtype":"Small Text","label":"Description","read_only":1,"in_list_view":1},
+  {"fieldname":"uom","fieldtype":"Link","label":"UOM","options":"UOM","read_only":1,"in_list_view":1},
+  {"fieldname":"quantity","fieldtype":"Float","label":"Quantity","read_only":1,"in_list_view":1},
+  {"fieldname":"eligible_for_pricing","fieldtype":"Check","label":"Eligible","default":"1"},
+  {"fieldname":"original_unit_direct_cost","fieldtype":"Currency","label":"Unit Direct Cost","options":"currency","read_only":1},
+  {"fieldname":"direct_cost","fieldtype":"Currency","label":"Direct Cost","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"allocation_weight","fieldtype":"Float","label":"Item Weight","default":"1"},
+  {"fieldname":"section_weight","fieldtype":"Float","label":"Section Weight","default":"1"},
+  {"fieldname":"allocated_preliminaries","fieldtype":"Currency","label":"Preliminaries","options":"currency","read_only":1},
+  {"fieldname":"allocated_site_indirect","fieldtype":"Currency","label":"Site Indirect","options":"currency","read_only":1},
+  {"fieldname":"allocated_overhead","fieldtype":"Currency","label":"Overhead","options":"currency","read_only":1},
+  {"fieldname":"allocated_contingency","fieldtype":"Currency","label":"Contingency","options":"currency","read_only":1},
+  {"fieldname":"allocated_risk","fieldtype":"Currency","label":"Risk","options":"currency","read_only":1},
+  {"fieldname":"allocated_profit","fieldtype":"Currency","label":"Profit","options":"currency","read_only":1},
+  {"fieldname":"manual_selling_rate_override","fieldtype":"Check","label":"Manual Rate Override","default":"0"},
+  {"fieldname":"manual_selling_rate","fieldtype":"Currency","label":"Manual Selling Rate","options":"currency","default":"0"},
+  {"fieldname":"override_reason","fieldtype":"Small Text","label":"Override Reason"},
+  {"fieldname":"final_selling_rate","fieldtype":"Currency","label":"Selling Rate","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"final_selling_amount","fieldtype":"Currency","label":"Selling Amount","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"below_cost","fieldtype":"Check","label":"Below Cost","read_only":1},
+  {"fieldname":"pricing_warnings","fieldtype":"Small Text","label":"Pricing Warnings","read_only":1}
+ ],"module":"Construction Management","name":"QES Scenario BOQ Pricing","permissions":[]
+}

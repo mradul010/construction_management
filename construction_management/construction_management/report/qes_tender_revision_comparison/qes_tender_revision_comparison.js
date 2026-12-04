@@ -1,0 +1,1 @@
+frappe.query_reports["QES Tender Revision Comparison"] = { filters: [{ fieldname: "revision_1", label: __("Revision 1"), fieldtype: "Link", options: "QES Estimate Revision", reqd: 1 }, { fieldname: "revision_2", label: __("Revision 2"), fieldtype: "Link", options: "QES Estimate Revision", reqd: 1 }] };

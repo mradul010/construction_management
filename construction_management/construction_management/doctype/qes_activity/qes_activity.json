@@ -1,0 +1,25 @@
+{
+ "actions":[],"allow_rename":0,"autoname":"field:activity_code","doctype":"DocType","engine":"InnoDB",
+ "field_order":["activity_code","activity_name","active","classification_section","category","sub_category","description","output_uom","construction_method","current_version","remarks"],
+ "fields":[
+  {"fieldname":"activity_code","fieldtype":"Data","label":"Activity Code","reqd":1,"unique":1,"in_list_view":1,"in_standard_filter":1},
+  {"fieldname":"activity_name","fieldtype":"Data","label":"Activity Name","reqd":1,"in_list_view":1,"in_standard_filter":1},
+  {"default":"1","fieldname":"active","fieldtype":"Check","label":"Active","in_list_view":1},
+  {"fieldname":"classification_section","fieldtype":"Section Break","label":"Classification and Method"},
+  {"fieldname":"category","fieldtype":"Link","label":"Category","options":"BOQ Category","reqd":1,"in_standard_filter":1},
+  {"fieldname":"sub_category","fieldtype":"Link","label":"Sub Category","options":"BOQ Category","reqd":1,"in_standard_filter":1},
+  {"fieldname":"description","fieldtype":"Text","label":"Description"},
+  {"fieldname":"output_uom","fieldtype":"Link","label":"Output UOM","options":"UOM","reqd":1},
+  {"fieldname":"construction_method","fieldtype":"Text","label":"Construction Method"},
+  {"fieldname":"current_version","fieldtype":"Link","label":"Current Released Version","options":"QES Activity Version","read_only":1},
+  {"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"}
+ ],
+ "links":[{"link_doctype":"QES Activity Version","link_fieldname":"activity"}],"module":"Construction Management","name":"QES Activity",
+ "permissions":[
+  {"role":"System Manager","read":1,"write":1,"create":1,"delete":1,"report":1,"export":1,"print":1,"email":1,"share":1},
+  {"role":"QES Estimator","read":1,"write":1,"create":1,"report":1,"export":1,"print":1},
+  {"role":"QES Estimation Manager","read":1,"write":1,"create":1,"report":1,"export":1,"print":1},
+  {"role":"QES Approver","read":1,"report":1,"export":1,"print":1}
+ ],
+ "search_fields":"activity_name,activity_code","show_title_field_in_link":1,"title_field":"activity_name","track_changes":1
+}

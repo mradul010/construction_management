@@ -32,6 +32,7 @@ def after_install():
 	backfill_sales_invoice_ra_bill_links()
 	ensure_ra_bill_items()
 	backfill_boq_revision_fields()
+	ensure_qes_roles()
 
 
 def after_migrate():
@@ -61,6 +62,7 @@ def after_migrate():
 	backfill_sales_invoice_ra_bill_links()
 	ensure_ra_bill_items()
 	backfill_boq_revision_fields()
+	ensure_qes_roles()
 
 
 def ensure_vat201_accounting_report_link():
@@ -108,6 +110,12 @@ def remove_standard_uae_vat201_navigation():
 	if card:
 		count = frappe.db.count("Workspace Link", {"parent": workspace, "type": "Link", "idx": [">", card.idx]})
 		frappe.db.set_value("Workspace Link", card.name, "link_count", count, update_modified=False)
+
+
+def ensure_qes_roles():
+	for role in ("QES Estimator", "QES Estimation Manager", "QES Approver", "QES Senior Management", "QES Project Manager", "QES Purchasing", "QES Finance"):
+		if not frappe.db.exists("Role", role):
+			frappe.get_doc({"doctype": "Role", "role_name": role, "desk_access": 1}).insert(ignore_permissions=True)
 
 
 def create_boq_client_script():

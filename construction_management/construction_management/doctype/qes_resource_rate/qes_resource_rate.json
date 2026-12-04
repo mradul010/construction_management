@@ -1,0 +1,28 @@
+{
+ "actions":[],"autoname":"format:QES-RATE-{#####}","doctype":"DocType","engine":"InnoDB","is_submittable":1,
+ "field_order":["estimating_resource","rate","uom","currency","effective_from","effective_to","supporting_evidence","approval_section","approval_status","approved_by","approval_date","reason","remarks","amended_from"],
+ "fields":[
+  {"fieldname":"estimating_resource","fieldtype":"Link","label":"Estimating Resource","options":"QES Estimating Resource","reqd":1,"in_list_view":1,"in_standard_filter":1},
+  {"fieldname":"rate","fieldtype":"Currency","label":"Rate","options":"currency","reqd":1,"in_list_view":1},
+  {"fieldname":"uom","fieldtype":"Link","label":"UOM","options":"UOM","reqd":1},
+  {"fieldname":"currency","fieldtype":"Link","label":"Currency","options":"Currency","reqd":1},
+  {"default":"Today","fieldname":"effective_from","fieldtype":"Date","label":"Effective From","reqd":1,"in_list_view":1},
+  {"fieldname":"effective_to","fieldtype":"Date","label":"Effective To"},
+  {"fieldname":"supporting_evidence","fieldtype":"Link","label":"Supporting Evidence","options":"QES Resource Price Evidence"},
+  {"fieldname":"approval_section","fieldtype":"Section Break","label":"Approval"},
+  {"default":"Proposed","fieldname":"approval_status","fieldtype":"Select","label":"Approval Status","options":"Proposed\nApproved\nRejected","read_only":1,"in_list_view":1,"in_standard_filter":1},
+  {"fieldname":"approved_by","fieldtype":"Link","label":"Approved By","options":"User","read_only":1},
+  {"fieldname":"approval_date","fieldtype":"Datetime","label":"Approval Date","read_only":1},
+  {"fieldname":"reason","fieldtype":"Small Text","label":"Reason","reqd":1},
+  {"fieldname":"remarks","fieldtype":"Small Text","label":"Remarks"},
+  {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"QES Resource Rate","read_only":1,"no_copy":1,"print_hide":1}
+ ],
+ "links":[],"module":"Construction Management","name":"QES Resource Rate",
+ "permissions":[
+  {"role":"System Manager","read":1,"write":1,"create":1,"delete":1,"submit":1,"cancel":1,"amend":1,"report":1,"export":1,"print":1,"email":1,"share":1},
+  {"role":"QES Estimator","read":1,"write":1,"create":1,"delete":1,"report":1,"export":1,"print":1},
+  {"role":"QES Estimation Manager","read":1,"write":1,"create":1,"delete":1,"report":1,"export":1,"print":1},
+  {"role":"QES Approver","read":1,"submit":1,"report":1,"export":1,"print":1}
+ ],
+ "sort_field":"effective_from","sort_order":"DESC","track_changes":1
+}

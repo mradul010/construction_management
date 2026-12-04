@@ -1,0 +1,1 @@
+frappe.query_reports["QES Budget Exception"]={filters:[{fieldname:"project",label:__("Project"),fieldtype:"Link",options:"Project"},{fieldname:"status",label:__("Status"),fieldtype:"Select",options:"\nDraft\nPending Approval\nApproved\nRejected\nCancelled"}]};

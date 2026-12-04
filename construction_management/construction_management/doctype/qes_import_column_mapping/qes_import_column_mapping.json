@@ -1,0 +1,10 @@
+{
+ "actions":[],"doctype":"DocType","editable_grid":1,"engine":"InnoDB","istable":1,
+ "field_order":["source_index","source_column","target_field"],
+ "fields":[
+  {"fieldname":"source_index","fieldtype":"Int","label":"Column Number","read_only":1,"in_list_view":1},
+  {"fieldname":"source_column","fieldtype":"Data","label":"Uploaded Column","read_only":1,"in_list_view":1},
+  {"fieldname":"target_field","fieldtype":"Select","label":"QES Field","options":"\nItem Code\nDescription\nUOM\nQuantity\nClient Reference Rate\nClient Reference Amount\nSection\nSub Section\nFloor\nZone\nCategory\nSub Category\nRow Type","in_list_view":1}
+ ],
+ "links":[],"module":"Construction Management","name":"QES Import Column Mapping","permissions":[],"sort_field":"idx","sort_order":"ASC"
+}

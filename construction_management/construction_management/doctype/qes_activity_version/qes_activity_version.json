@@ -1,0 +1,37 @@
+{
+ "actions":[],"autoname":"format:QES-AV-{#####}","doctype":"DocType","engine":"InnoDB","is_submittable":1,
+ "field_order":["activity","version_number","effective_date","status","calculation_method_version","output_uom","output_quantity","currency","components_section","components","summary_section","material_cost","labour_cost","equipment_cost","subcontract_cost","allowance_cost","direct_cost","unit_cost","calculation_warnings","snapshot_section","component_snapshot","resource_rates_used","amended_from"],
+ "fields":[
+  {"fieldname":"activity","fieldtype":"Link","label":"Activity","options":"QES Activity","reqd":1,"in_list_view":1,"in_standard_filter":1},
+  {"fieldname":"version_number","fieldtype":"Int","label":"Version Number","read_only":1,"in_list_view":1},
+  {"default":"Today","fieldname":"effective_date","fieldtype":"Date","label":"Effective Date","reqd":1},
+  {"default":"Draft","fieldname":"status","fieldtype":"Select","label":"Status","options":"Draft\nReleased\nSuperseded","read_only":1,"in_list_view":1,"in_standard_filter":1},
+  {"default":"1.0","fieldname":"calculation_method_version","fieldtype":"Data","label":"Calculation Method Version","read_only":1},
+  {"fieldname":"output_uom","fieldtype":"Link","label":"Output UOM","options":"UOM","reqd":1},
+  {"default":"1","fieldname":"output_quantity","fieldtype":"Float","label":"Output Quantity","reqd":1},
+  {"default":"AED","fieldname":"currency","fieldtype":"Link","label":"Currency","options":"Currency","reqd":1},
+  {"fieldname":"components_section","fieldtype":"Section Break","label":"Resource Components"},
+  {"fieldname":"components","fieldtype":"Table","label":"Components","options":"QES Activity Component","reqd":1},
+  {"fieldname":"summary_section","fieldtype":"Section Break","label":"Cost Summary"},
+  {"default":"0","fieldname":"material_cost","fieldtype":"Currency","label":"Material Cost","options":"currency","read_only":1},
+  {"default":"0","fieldname":"labour_cost","fieldtype":"Currency","label":"Labour Cost","options":"currency","read_only":1},
+  {"default":"0","fieldname":"equipment_cost","fieldtype":"Currency","label":"Equipment Cost","options":"currency","read_only":1},
+  {"default":"0","fieldname":"subcontract_cost","fieldtype":"Currency","label":"Subcontract Cost","options":"currency","read_only":1},
+  {"default":"0","fieldname":"allowance_cost","fieldtype":"Currency","label":"Allowances / Child Activities","options":"currency","read_only":1},
+  {"default":"0","fieldname":"direct_cost","fieldtype":"Currency","label":"Total Direct Cost","options":"currency","read_only":1},
+  {"default":"0","fieldname":"unit_cost","fieldtype":"Currency","label":"Unit Activity Cost","options":"currency","read_only":1,"in_list_view":1},
+  {"fieldname":"calculation_warnings","fieldtype":"Small Text","label":"Calculation Warnings","read_only":1},
+  {"fieldname":"snapshot_section","fieldtype":"Section Break","label":"Calculation Snapshot","collapsible":1},
+  {"fieldname":"component_snapshot","fieldtype":"Long Text","label":"Component Snapshot","read_only":1,"hidden":1},
+  {"fieldname":"resource_rates_used","fieldtype":"Long Text","label":"Resource Rates Used","read_only":1,"hidden":1},
+  {"fieldname":"amended_from","fieldtype":"Link","label":"Amended From","options":"QES Activity Version","read_only":1,"no_copy":1,"print_hide":1}
+ ],
+ "links":[],"module":"Construction Management","name":"QES Activity Version",
+ "permissions":[
+  {"role":"System Manager","read":1,"write":1,"create":1,"delete":1,"submit":1,"cancel":1,"amend":1,"report":1,"export":1,"print":1,"email":1,"share":1},
+  {"role":"QES Estimator","read":1,"write":1,"create":1,"delete":1,"report":1,"export":1,"print":1},
+  {"role":"QES Estimation Manager","read":1,"write":1,"create":1,"delete":1,"submit":1,"cancel":1,"amend":1,"report":1,"export":1,"print":1},
+  {"role":"QES Approver","read":1,"submit":1,"report":1,"export":1,"print":1}
+ ],
+ "sort_field":"creation","sort_order":"DESC","track_changes":1
+}
